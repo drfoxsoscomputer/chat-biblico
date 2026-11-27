@@ -26,14 +26,13 @@ npm run build   # vite build
 
 ## Estado actual
 
-Scaffold funcionando y commiteado en cuatro unidades (`bd581c9`, `309aa52`, `984f306`, `4f5d595`). 5 suites y 13 tests en verde, `npm run build` exitoso, router verificado en navegador con back/forward, capturas generadas y README completo. Cadenas de interfaz y prompts corregidas a español neutro. CodeGraph inicializado en `.codegraph/`. Repo público creado en GitHub y configurado como `origin`; aún sin push. La Function responde 405/500/400 correctamente sin key; falta probar una respuesta real con `GEMINI_API_KEY`.
+Scaffold funcionando y commiteado en cuatro unidades (`bd581c9`, `309aa52`, `984f306`, `4f5d595`). 5 suites y 13 tests en verde, `npm run build` exitoso, router verificado en navegador con back/forward, capturas generadas y README completo. Cadenas de interfaz y prompts corregidas a español neutro. CodeGraph inicializado en `.codegraph/`. Repo público en GitHub con branch por defecto `main`; código pusheado en ese branch. La Function responde 405/500/400 correctamente sin key; falta probar una respuesta real con `GEMINI_API_KEY`.
 
 ## Pendientes / ToDo
 
-- [ ] Probar una conversación real con `GEMINI_API_KEY`.
-- [ ] Hacer deploy en Vercel y registrar la URL pública en el README.
-- [ ] Subir el código al repo público ya creado (push con confirmación explícita).
 - [ ] Hacer login en Vercel y cargar `GEMINI_API_KEY` como Secret.
+- [ ] Hacer deploy en Vercel y registrar la URL pública en el README.
+- [ ] Probar una conversación real con `GEMINI_API_KEY`.
 - [ ] Completar el registro de entrega con capturas y evidencia de tests.
 
 ## Decisiones recientes

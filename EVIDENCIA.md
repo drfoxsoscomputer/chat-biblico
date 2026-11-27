@@ -42,11 +42,15 @@ Servidor: `npx vite preview --host 127.0.0.1 --port 4173`, detenido al terminar.
 - `npm audit --omit=dev`: `found 0 vulnerabilities`.
 - `npm audit` completo reportó 38 vulnerabilidades en dependencias de desarrollo. No se aplicó `npm audit fix --force` porque introduce cambios con ruptura.
 
-## Repo público
+## Repo público y push
 
 Comando: `gh repo create drfoxsoscomputer/proyecto-intgrador-m3 --public --source=. --remote=origin`
 
-Salida: `https://github.com/drfoxsoscomputer/proyecto-intgrador-m3`. Verificación: `git remote -v` muestra `origin` con URL HTTPS; `gh repo view --json nameWithOwner,visibility,url` devuelve `PUBLIC`; `git status --short` sin salida. No se ejecutó push.
+Salida: `https://github.com/drfoxsoscomputer/proyecto-intgrador-m3`. El branch local era `master` porque `git config --get init.defaultBranch` devuelve `master`; se corrigió con `git branch -m main`.
+
+Comando: `git push -u origin main`
+
+Salida: `branch 'main' set up to track 'origin/main'` y `* [new branch] main -> main`. Verificación posterior: `git branch --show-current` → `main`; `git ls-remote --heads origin` → `refs/heads/main`; `gh repo view --json defaultBranchRef,url,visibility` → `main`, `PUBLIC`.
 
 ## Corrección de idioma
 
