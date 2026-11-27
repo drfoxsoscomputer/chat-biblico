@@ -42,6 +42,14 @@ Servidor: `npx vite preview --host 127.0.0.1 --port 4173`, detenido al terminar.
 - `npm audit --omit=dev`: `found 0 vulnerabilities`.
 - `npm audit` completo reportó 38 vulnerabilidades en dependencias de desarrollo. No se aplicó `npm audit fix --force` porque introduce cambios con ruptura.
 
+## Deploy en Vercel
+
+Comando ejecutado por el usuario: `npx vercel` en el directorio del proyecto.
+
+Salida relevante: proyecto `drfoxs-projects/chat-biblico` creado; GitHub connection falló (`Failed to connect drfoxsoscomputer/chat-biblico to project`); deploy enviado a producción porque era el primero; URLs `https://chat-biblico-7j6gqtsus-drfoxs-projects.vercel.app` y `https://chat-biblico-six.vercel.app`.
+
+Verificación posterior: `webfetch` a `/home` devolvió `Chat con personajes bíblicos` (rewrite SPA funciona); `webfetch` a `/api/functions` devolvió HTTP 405 (handler Web Standard responde). Sin `GEMINI_API_KEY` todavía, el chat no puede responder.
+
 ## Repo público y push
 
 Comando: `gh repo create drfoxsoscomputer/proyecto-intgrador-m3 --public --source=. --remote=origin`

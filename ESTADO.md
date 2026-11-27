@@ -26,13 +26,14 @@ npm run build   # vite build
 
 ## Estado actual
 
-Scaffold funcionando y commiteado en cuatro unidades (`bd581c9`, `309aa52`, `984f306`, `4f5d595`). 5 suites y 13 tests en verde, `npm run build` exitoso, router verificado en navegador con back/forward, capturas generadas y README completo. Cadenas de interfaz y prompts corregidas a español neutro. CodeGraph inicializado en `.codegraph/`. Repo público `drfoxsoscomputer/chat-biblico` con branch por defecto `main`; código pusheado en ese branch. La Function responde 405/500/400 correctamente sin key; falta probar una respuesta real con `GEMINI_API_KEY`.
+Scaffold funcionando y commiteado en cuatro unidades (`bd581c9`, `309aa52`, `984f306`, `4f5d595`). 5 suites y 13 tests en verde, `npm run build` exitoso, router verificado en navegador con back/forward, capturas generadas y README completo. Cadenas de interfaz y prompts corregidas a español neutro. CodeGraph inicializado en `.codegraph/`. Repo público `drfoxsoscomputer/chat-biblico` con branch por defecto `main`. Proyecto de Vercel `drfoxs-projects/chat-biblico` desplegado en producción: https://chat-biblico-six.vercel.app. Verificado `/home` (SPA) y `/api/functions` (405 en GET). Falta cargar la Secret, hacer redeploy y probar una conversación real. La conexión Git automática falló en el primer deploy y está pendiente.
 
 ## Pendientes / ToDo
 
-- [ ] Hacer login en Vercel y cargar `GEMINI_API_KEY` como Secret.
-- [ ] Hacer deploy en Vercel y registrar la URL pública en el README.
+- [ ] Cargar `GEMINI_API_KEY` como Secret en Vercel y hacer redeploy.
+- [ ] Registrar la URL pública en el README.
 - [ ] Probar una conversación real con `GEMINI_API_KEY`.
+- [ ] Conectar el repo a Vercel para deploys automáticos (falló en el primer deploy).
 - [ ] Completar el registro de entrega con capturas y evidencia de tests.
 
 ## Decisiones recientes
