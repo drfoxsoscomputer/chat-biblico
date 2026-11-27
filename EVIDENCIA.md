@@ -42,6 +42,12 @@ Servidor: `npx vite preview --host 127.0.0.1 --port 4173`, detenido al terminar.
 - `npm audit --omit=dev`: `found 0 vulnerabilities`.
 - `npm audit` completo reportó 38 vulnerabilidades en dependencias de desarrollo. No se aplicó `npm audit fix --force` porque introduce cambios con ruptura.
 
+## Repo público
+
+Comando: `gh repo create drfoxsoscomputer/proyecto-intgrador-m3 --public --source=. --remote=origin`
+
+Salida: `https://github.com/drfoxsoscomputer/proyecto-intgrador-m3`. Verificación: `git remote -v` muestra `origin` con URL HTTPS; `gh repo view --json nameWithOwner,visibility,url` devuelve `PUBLIC`; `git status --short` sin salida. No se ejecutó push.
+
 ## Corrección de idioma
 
 - Se detectó voseo en cadenas visibles y en los `system_instruction` de `src/characters.js`; se reemplazó por español neutro en `src/characters.js`, `src/main.js`, `src/parse.js` y `README.md`.
