@@ -46,7 +46,11 @@ Servidor: `npx vite preview --host 127.0.0.1 --port 4173`, detenido al terminar.
 
 Comando: `gh repo create drfoxsoscomputer/proyecto-intgrador-m3 --public --source=. --remote=origin`
 
-Salida: `https://github.com/drfoxsoscomputer/proyecto-intgrador-m3`. El branch local era `master` porque `git config --get init.defaultBranch` devuelve `master`; se corrigió con `git branch -m main`.
+Salida inicial: `https://github.com/drfoxsoscomputer/proyecto-intgrador-m3`. El branch local era `master` porque `git config --get init.defaultBranch` devuelve `master`; se corrigió con `git branch -m main`.
+
+Comando: `gh repo rename chat-biblico --yes`
+
+Salida: sin errores. Verificación: `gh repo view --json nameWithOwner,url,visibility` → `drfoxsoscomputer/chat-biblico`, `PUBLIC`; `git remote -v` → `origin` apunta a `https://github.com/drfoxsoscomputer/chat-biblico.git`. GitHub actualizó la URL del remote automáticamente.
 
 Comando: `git push -u origin main`
 
