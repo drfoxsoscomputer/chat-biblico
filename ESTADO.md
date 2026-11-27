@@ -10,7 +10,7 @@ SPA responsive de chat con cuatro personajes bíblicos (David, Daniel, Ester y P
 
 ```powershell
 npm install
-npm run dev     # vercel dev
+npm run dev     # vercel dev --local --yes
 npm test        # vitest run
 npm run build   # vite build
 ```
@@ -26,7 +26,7 @@ npm run build   # vite build
 
 ## Estado actual
 
-Scaffold funcionando y commiteado en tres unidades (`bd581c9`, `309aa52`, `984f306`). 5 suites y 13 tests en verde, `npm run build` exitoso, router verificado en navegador con back/forward, capturas generadas y README completo. CodeGraph inicializado en `.codegraph/`. La Function responde 405/500/400 correctamente sin key; falta probar una respuesta real con `GEMINI_API_KEY`.
+Scaffold funcionando y commiteado en cuatro unidades (`bd581c9`, `309aa52`, `984f306`, `4f5d595`). 5 suites y 13 tests en verde, `npm run build` exitoso, router verificado en navegador con back/forward, capturas generadas y README completo. Cadenas de interfaz y prompts corregidas a español neutro. CodeGraph inicializado en `.codegraph/`. La Function responde 405/500/400 correctamente sin key; falta probar una respuesta real con `GEMINI_API_KEY`.
 
 ## Pendientes / ToDo
 
@@ -41,6 +41,7 @@ Scaffold funcionando y commiteado en tres unidades (`bd581c9`, `309aa52`, `984f3
 - 27/11/2026: Node 24.x local, sin actualizar a 26; `engines.node` `>=22.12.0`.
 - 27/11/2026: galería de cuatro personajes — David, Daniel, Ester y Pablo. Mateo se descarta por solapamiento; Jesús queda fuera.
 - 27/11/2026: Gemini en modo stateless con historial completo, para cumplir la rúbrica sin estado en servidor.
+- 27/11/2026: los artefactos de interfaz, prompts y documentación usan español neutro, sin voseo ni modismos regionales.
 
 ## Tests / verificación
 

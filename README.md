@@ -15,7 +15,7 @@ npm install
 Copy-Item .env.example .env
 ```
 
-Editá `.env` y completá `GEMINI_API_KEY` con tu key. `GEMINI_MODEL` es opcional; por defecto usa `gemini-4-hydrogen`.
+Edita `.env` y completa `GEMINI_API_KEY` con tu clave. `GEMINI_MODEL` es opcional; por defecto usa `gemini-4-hydrogen`.
 
 ```powershell
 npm run dev

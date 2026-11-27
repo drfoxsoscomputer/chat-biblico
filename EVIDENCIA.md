@@ -42,6 +42,13 @@ Servidor: `npx vite preview --host 127.0.0.1 --port 4173`, detenido al terminar.
 - `npm audit --omit=dev`: `found 0 vulnerabilities`.
 - `npm audit` completo reportó 38 vulnerabilidades en dependencias de desarrollo. No se aplicó `npm audit fix --force` porque introduce cambios con ruptura.
 
+## Corrección de idioma
+
+- Se detectó voseo en cadenas visibles y en los `system_instruction` de `src/characters.js`; se reemplazó por español neutro en `src/characters.js`, `src/main.js`, `src/parse.js` y `README.md`.
+- Búsqueda de control: patrón de voseo en `*.{js,md,html}` → solo un falso positivo (`AGENTS.md`, línea “Archivos que no son contenido”).
+- Después del cambio: `npm test` → `Test Files 5 passed (5)`, `Tests 13 passed (13)`.
+- Después del cambio: `npm run build` → `✓ 10 modules transformed`, `dist/assets/index-JiBSiBcz.js 7.96 kB`, `✓ built in 103ms`, `Exit code 0`.
+
 ## Cierre
 
 - Verificación final repetida: `npm test` → `Test Files 5 passed (5)`, `Tests 13 passed (13)`.

@@ -109,11 +109,11 @@ function crearTarjeta(personaje, compacta = false) {
 function crearHome() {
   const seccion = crearElemento('section', ['home']);
   seccion.append(
-    crearElemento('h1', [], 'Chateá con tu personaje favorito'),
+    crearElemento('h1', [], 'Chatea con tu personaje favorito'),
     crearElemento(
       'p',
       ['intro'],
-      'Elegí una voz, hacé una pregunta y seguí la conversación. Cada personaje tiene su propia forma de responder.',
+      'Elija una voz, haga una pregunta y siga la conversación. Cada personaje tiene su propia forma de responder.',
     ),
   );
 
@@ -129,7 +129,7 @@ function crearMensaje(mensaje) {
   const esUsuario = mensaje.rol === 'user';
   const contenedor = crearElemento('div', ['mensaje', esUsuario ? 'usuario' : 'personaje']);
   contenedor.append(
-    crearElemento('strong', [], esUsuario ? 'Vos' : (personajeActivo?.nombre ?? 'Personaje')),
+    crearElemento('strong', [], esUsuario ? 'Usted' : (personajeActivo?.nombre ?? 'Personaje')),
     crearElemento('p', [], mensaje.texto),
   );
   return contenedor;
@@ -138,7 +138,7 @@ function crearMensaje(mensaje) {
 function crearSelector() {
   const seccion = crearElemento('section', ['chat']);
   seccion.append(
-    crearElemento('h1', [], 'Elegí con quién conversar'),
+    crearElemento('h1', [], 'Elija con quién conversar'),
     crearElemento('p', ['intro'], 'Cada personaje mantiene su propio historial durante la sesión.'),
   );
   const galeria = crearElemento('div', ['galeria']);
@@ -180,7 +180,7 @@ function crearChat() {
   const formulario = crearElemento('form', ['formulario']);
   const entrada = crearElemento('textarea', ['entrada']);
   entrada.name = 'mensaje';
-  entrada.placeholder = 'Escribí tu mensaje…';
+  entrada.placeholder = 'Escriba su mensaje…';
   entrada.rows = 2;
   entrada.required = true;
 

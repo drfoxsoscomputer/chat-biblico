@@ -21,7 +21,7 @@ export function parsearError(error) {
   const mensaje = String(error?.message ?? error ?? '');
 
   if (/safety|blocked|prohibited|blocklist/i.test(mensaje)) {
-    return 'Gemini bloqueó la respuesta por seguridad. Probá con otra pregunta.';
+    return 'Gemini bloqueó la respuesta por seguridad. Pruebe con otra pregunta.';
   }
   if (/api.?key|credential|auth|unauthorized/i.test(mensaje)) {
     return 'Hay un problema de configuración de la API key en el servidor.';
