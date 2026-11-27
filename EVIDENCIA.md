@@ -42,6 +42,10 @@ Servidor: `npx vite preview --host 127.0.0.1 --port 4173`, detenido al terminar.
 - `npm audit --omit=dev`: `found 0 vulnerabilities`.
 - `npm audit` completo reportó 38 vulnerabilidades en dependencias de desarrollo. No se aplicó `npm audit fix --force` porque introduce cambios con ruptura.
 
+## Conexión Git con Vercel
+
+Comando: `npx vercel project inspect chat-biblico`. Salida relevante: `Git Repository  drfoxsoscomputer/chat-biblico (GitHub)` y `Production Branch  main`. El usuario realizó la conexión desde el dashboard de Vercel; antes del primer deploy la CLI había fallado con `Failed to connect drfoxsoscomputer/chat-biblico to project`.
+
 ## Push final de la corrección
 
 Comando: `git push`. Salida: `ce28d7a..0411428  main -> main`. Verificación: `git status --short` sin salida; `git ls-remote --heads origin` → `refs/heads/main` en `0411428e4491b0d0f82d2e7e9d82a0015d907532`, igual que `git log --oneline -1`.

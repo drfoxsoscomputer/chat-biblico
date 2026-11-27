@@ -26,11 +26,11 @@ npm run build   # vite build
 
 ## Estado actual
 
-Scaffold funcionando y commiteado en cuatro unidades (`bd581c9`, `309aa52`, `984f306`, `4f5d595`). 5 suites y 13 tests en verde, `npm run build` exitoso, router verificado en navegador con back/forward, capturas generadas y README completo. Cadenas de interfaz y prompts corregidas a español neutro. CodeGraph inicializado en `.codegraph/`. Repo público `drfoxsoscomputer/chat-biblico` con branch por defecto `main`, sincronizado con `origin/main` en `0411428`. Proyecto de Vercel `drfoxs-projects/chat-biblico` desplegado en producción: https://chat-biblico-six.vercel.app. Verificado `/home` (SPA) y `/api/functions` (405 en GET). `GEMINI_API_KEY` cargada como Secret en Production. Conversación real verificada con HTTP 200 y respuesta de David. El modelo `gemini-4-hydrogen` devolvió 503 por alta demanda; se cambió a `gemini-3.6-flash` y funciona. La conexión Git automática falló en el primer deploy y está pendiente.
+Scaffold funcionando y commiteado en cuatro unidades (`bd581c9`, `309aa52`, `984f306`, `4f5d595`). 5 suites y 13 tests en verde, `npm run build` exitoso, router verificado en navegador con back/forward, capturas generadas y README completo. Cadenas de interfaz y prompts corregidas a español neutro. CodeGraph inicializado en `.codegraph/`. Repo público `drfoxsoscomputer/chat-biblico` con branch por defecto `main`, sincronizado con `origin/main` en `0411428`. Proyecto de Vercel `drfoxs-projects/chat-biblico` desplegado en producción: https://chat-biblico-six.vercel.app. Verificado `/home` (SPA) y `/api/functions` (405 en GET). `GEMINI_API_KEY` cargada como Secret en Production. Conversación real verificada con HTTP 200 y respuesta de David. El modelo `gemini-4-hydrogen` devolvió 503 por alta demanda; se cambió a `gemini-3.6-flash` y funciona. Repo conectado a Vercel: `drfoxsoscomputer/chat-biblico`, rama de producción `main`.
 
 ## Pendientes / ToDo
 
-- [ ] Conectar el repo a Vercel para deploys automáticos (falló en el primer deploy).
+- [ ] Verificar un deploy automático tras un push a `main`.
 - [ ] Completar el registro de entrega con capturas y evidencia de tests.
 
 ## Decisiones recientes
