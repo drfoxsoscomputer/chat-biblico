@@ -1,0 +1,47 @@
+# EVIDENCIA — Proyecto Integrador M3
+
+Registro de verificaciones ejecutadas el 27/11/2026. La salida de terminal se pierde; este archivo no.
+
+## Rojo válido antes del código
+
+- `npm test` con las primeras 4 suites: 4 failed, 0 tests. Causa: `Cannot find module '../src/history.js'`, `'../src/parse.js'`, `'../src/router.js'` y `'../src/characters.js'`. No fue error de sintaxis ni de dependencias.
+- Después de implementar esos módulos: 4 passed, 11 passed.
+- Nueva suite `tests/api-client.test.js`: 1 failed por `Cannot find module '../src/api-client.js'`; después de implementarlo, 5 passed, 13 passed.
+
+## Tests finales
+
+Comando: `npm test`
+
+Salida: `Test Files 5 passed (5)`, `Tests 13 passed (13)`, `Exit code 0`.
+
+## Build
+
+Comando: `npm run build`
+
+Salida: `vite v8.4.0`, `✓ 10 modules transformed`, `dist/index.html 0.77 kB`, `dist/assets/index-DLdayokY.css 2.92 kB`, `dist/assets/index-Bs94zD3N.js 7.99 kB`, `✓ built in 1.21s`, `Exit code 0`.
+
+## Function de Vercel
+
+Comando: `node -e "import('./api/functions.js').then(async (m) => {...})"` con un `Request` GET y otro POST sin key.
+
+Salida: `GET 405 {"error":"Método no permitido"}` y `POST 500 {"error":"Falta la configuración de la API key"}`. El handler Web Standard carga y valida sin red.
+
+## Navegador
+
+Servidor: `npx vite preview --host 127.0.0.1 --port 4173`, detenido al terminar.
+
+- `/home` renderizó la galería de 4 tarjetas.
+- Clic en “Acerca de” → `/about`; back → `/chat`.
+- Clic en “Chat” → selector; clic en “Elegir David” → vista de conversación. History API verificada.
+- Capturas: `docs/capturas/home-mobile.png`, `home-tablet.png`, `home-desktop.png`, `chat-desktop.png`.
+- Se detectó un 404 de `/favicon.ico` en consola y se corrigió con un icono inline en `index.html`. El servidor se detuvo antes de volver a medir la consola, así que esa corrección queda marcada como no reverificada.
+
+## Dependencias
+
+- `npm install`: `added 86 packages`, `audited 87 packages`.
+- `npm audit --omit=dev`: `found 0 vulnerabilities`.
+- `npm audit` completo reportó 38 vulnerabilidades en dependencias de desarrollo. No se aplicó `npm audit fix --force` porque introduce cambios con ruptura.
+
+## Fuente de las decisiones tecnológicas
+
+Versiones verificadas con `npm view` el 27/11/2026: Vite 8.4.0, Vitest 5.1.2, `@google/genai` 3.6.1, Vercel CLI 67.0.0. Documentación oficial consultada: `ai.google.dev/gemini-api/docs/interactions`, `ai.google.dev/gemini-api/docs/system-instructions`, `vercel.com/docs/routing/rewrites` y `vercel.com/pricing`.
