@@ -26,7 +26,7 @@ npm run build   # vite build
 
 ## Estado actual
 
-Scaffold funcionando: 5 suites y 13 tests en verde, `npm run build` exitoso, router verificado en navegador con back/forward, capturas generadas y README completo. La Function responde 405/500/400 correctamente sin key; falta probar una respuesta real con `GEMINI_API_KEY`.
+Scaffold funcionando y commiteado en tres unidades (`bd581c9`, `309aa52`, `984f306`). 5 suites y 13 tests en verde, `npm run build` exitoso, router verificado en navegador con back/forward, capturas generadas y README completo. CodeGraph inicializado en `.codegraph/`. La Function responde 405/500/400 correctamente sin key; falta probar una respuesta real con `GEMINI_API_KEY`.
 
 ## Pendientes / ToDo
 

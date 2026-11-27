@@ -42,6 +42,13 @@ Servidor: `npx vite preview --host 127.0.0.1 --port 4173`, detenido al terminar.
 - `npm audit --omit=dev`: `found 0 vulnerabilities`.
 - `npm audit` completo reportó 38 vulnerabilidades en dependencias de desarrollo. No se aplicó `npm audit fix --force` porque introduce cambios con ruptura.
 
+## Cierre
+
+- Verificación final repetida: `npm test` → `Test Files 5 passed (5)`, `Tests 13 passed (13)`.
+- `git log --oneline -3`: `984f306 docs: documentar consigna, stack, capturas y evidencia`, `309aa52 feat: implementar SPA con router y chat de personajes`, `bd581c9 config: fijar dependencias y configuración de Vercel`.
+- `git status --short` sin salida: árbol limpio.
+- `gentle-ai codegraph init --cwd D:\laragon\www\proyecto-intgrador-m3` → `CodeGraph initialized`.
+
 ## Fuente de las decisiones tecnológicas
 
 Versiones verificadas con `npm view` el 27/11/2026: Vite 8.4.0, Vitest 5.1.2, `@google/genai` 3.6.1, Vercel CLI 67.0.0. Documentación oficial consultada: `ai.google.dev/gemini-api/docs/interactions`, `ai.google.dev/gemini-api/docs/system-instructions`, `vercel.com/docs/routing/rewrites` y `vercel.com/pricing`.
