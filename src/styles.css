@@ -1,0 +1,257 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --fondo: #f6f4ef;
+  --superficie: #ffffff;
+  --texto: #1f2937;
+  --texto-suave: #5b6472;
+  --borde: #d9d5cc;
+  --acento: #7c3aed;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--texto);
+  line-height: 1.5;
+}
+
+button,
+textarea {
+  font: inherit;
+}
+
+.cabecera {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1rem;
+  background: var(--superficie);
+  border-bottom: 1px solid var(--borde);
+}
+
+.marca {
+  color: var(--acento);
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.navegacion {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.enlace,
+.boton,
+.boton-secundario {
+  border-radius: 0.6rem;
+  border: 1px solid var(--borde);
+  background: var(--superficie);
+  color: var(--texto);
+  cursor: pointer;
+  padding: 0.55rem 0.85rem;
+}
+
+.enlace {
+  border-color: transparent;
+  background: transparent;
+  color: var(--texto-suave);
+}
+
+.boton {
+  background: var(--acento);
+  border-color: var(--acento);
+  color: #ffffff;
+}
+
+.boton:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+.contenido {
+  margin: 0 auto;
+  max-width: 72rem;
+  padding: 1rem;
+}
+
+h1 {
+  font-size: 1.6rem;
+  margin: 0 0 0.5rem;
+}
+
+.intro {
+  color: var(--texto-suave);
+  margin: 0 0 1.25rem;
+}
+
+.galeria {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr;
+}
+
+.tarjeta {
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-top: 0.35rem solid var(--color-personaje, var(--acento));
+  border-radius: 0.9rem;
+  padding: 1rem;
+}
+
+.tarjeta h2 {
+  margin: 0 0 0.15rem;
+}
+
+.etiqueta {
+  color: var(--texto-suave);
+  font-size: 0.85rem;
+  margin: 0 0 0.75rem;
+}
+
+.tarjeta .boton {
+  margin-top: 0.5rem;
+  width: 100%;
+}
+
+.chat-cabecera {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.mensajes {
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  height: 55vh;
+  min-height: 16rem;
+  overflow-y: auto;
+  padding: 1rem;
+}
+
+.mensaje {
+  border-radius: 0.75rem;
+  max-width: 85%;
+  padding: 0.6rem 0.8rem;
+}
+
+.mensaje p {
+  margin: 0.2rem 0 0;
+  overflow-wrap: anywhere;
+}
+
+.mensaje.usuario {
+  align-self: flex-end;
+  background: #e8e0ff;
+}
+
+.mensaje.personaje {
+  align-self: flex-start;
+  background: #eef1f5;
+}
+
+.escribiendo {
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+  margin: 0.6rem 0;
+}
+
+.error {
+  background: #fee2e2;
+  border-radius: 0.6rem;
+  color: #991b1b;
+  margin: 0.6rem 0;
+  padding: 0.6rem 0.8rem;
+}
+
+.oculto {
+  display: none;
+}
+
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.entrada {
+  border: 1px solid var(--borde);
+  border-radius: 0.6rem;
+  padding: 0.7rem;
+  resize: vertical;
+  width: 100%;
+}
+
+.about p {
+  max-width: 46rem;
+}
+
+/* Tablet: la galería pasa a dos columnas. */
+@media (min-width: 640px) {
+  .cabecera {
+    align-items: center;
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 1rem 1.5rem;
+  }
+
+  .contenido {
+    padding: 1.5rem;
+  }
+
+  .galeria {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .formulario {
+    flex-direction: row;
+  }
+
+  .boton {
+    white-space: nowrap;
+  }
+}
+
+/* Desktop: cuatro columnas y chat más ancho. */
+@media (min-width: 1024px) {
+  .cabecera {
+    padding: 1rem 2.5rem;
+  }
+
+  .contenido {
+    padding: 2rem 2.5rem;
+  }
+
+  h1 {
+    font-size: 2rem;
+  }
+
+  .galeria {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .chat-cabecera,
+  .mensajes,
+  .formulario {
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 52rem;
+  }
+
+  .mensajes {
+    height: 60vh;
+  }
+}
