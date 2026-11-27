@@ -26,5 +26,5 @@ export function parsearError(error) {
   if (/api.?key|credential|auth|unauthorized/i.test(mensaje)) {
     return 'Hay un problema de configuración de la API key en el servidor.';
   }
-  return 'No se pudo obtener la respuesta. Intentá de nuevo.';
+  return 'No se pudo obtener la respuesta. Intente de nuevo.';
 }

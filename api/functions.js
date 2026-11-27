@@ -2,7 +2,7 @@ import { GoogleGenAI } from '@google/genai';
 import { obtenerPersonaje } from '../src/characters.js';
 import { parsearError, parsearRespuesta } from '../src/parse.js';
 
-const MODELO = process.env.GEMINI_MODEL || 'gemini-4-hydrogen';
+const MODELO = process.env.GEMINI_MODEL || 'gemini-3.6-flash';
 
 function responder(datos, estado = 200) {
   return new Response(JSON.stringify(datos), {

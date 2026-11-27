@@ -2,6 +2,8 @@
 
 SPA responsive que permite conversar con cuatro personajes bíblicos mediante Gemini. El historial se mantiene en memoria durante la sesión y se envía completo en cada request.
 
+**Deploy público:** https://chat-biblico-six.vercel.app
+
 ## Requisitos
 
 - Node.js 22.12 o superior (se verificó con v24.21.0).
@@ -12,14 +14,10 @@ SPA responsive que permite conversar con cuatro personajes bíblicos mediante Ge
 
 ```powershell
 npm install
-Copy-Item .env.example .env
-```
-
-Edita `.env` y completa `GEMINI_API_KEY` con tu clave. `GEMINI_MODEL` es opcional; por defecto usa `gemini-4-hydrogen`.
-
-```powershell
 npm run dev
 ```
+
+La clave se configura en Vercel como variable de entorno `GEMINI_API_KEY` de tipo Secret; no hace falta archivo local ni versionarla. Para probar el chat en local se puede crear un `.env` a partir de `.env.example` (está ignorado por git). `GEMINI_MODEL` es opcional; por defecto usa `gemini-3.6-flash`.
 
 El script ejecuta `vercel dev --local --yes`, que levanta la SPA y la Function en `http://localhost:3000`. Para correr sin key se puede abrir la interfaz, pero el chat devolverá un error de configuración al enviar mensajes.
 

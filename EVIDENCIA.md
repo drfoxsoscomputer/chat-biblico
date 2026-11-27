@@ -42,6 +42,20 @@ Servidor: `npx vite preview --host 127.0.0.1 --port 4173`, detenido al terminar.
 - `npm audit --omit=dev`: `found 0 vulnerabilities`.
 - `npm audit` completo reportó 38 vulnerabilidades en dependencias de desarrollo. No se aplicó `npm audit fix --force` porque introduce cambios con ruptura.
 
+## Prueba real y corrección del modelo
+
+Comando: `npx vercel env ls`. Salida: `GEMINI_API_KEY`, tipo `Secret`, entorno `Production`, valor `Hidden`.
+
+Primera prueba real: POST a `/api/functions` con `personaje: "david"` e historial `user_input`. Resultado HTTP 502 con error genérico. El log de runtime (`npx vercel logs --deployment dpl_5VRb6JPdK8TqtN5QtLd7u17xyFwy --since 10m`) mostró: `DETALLE_GEMINI 503 gemini-4-hydrogen is currently experiencing high demand`.
+
+Corrección: modelo por defecto cambiado a `gemini-3.6-flash` en `api/functions.js` y `.env.example`; se retiró el log temporal y se corrigió «Intentá» por «Intente» en `src/parse.js`. `npm test` → 5 suites, 13 pruebas en verde.
+
+Comando: `npx vercel --prod --yes` → deploy `dpl_6XEhaYYFQEZ1ZPmAsUr3Utgit68f`, alias https://chat-biblico-six.vercel.app.
+
+Segunda prueba real: el mismo POST devolvió HTTP 200 con `{"respuesta":"Hola. Soy David, un pastor de ovejas que con el tiempo llegó a ser rey..."}`. La clave no aparece en el repositorio, en el bundle ni en la salida; solo existe como Secret en Vercel.
+
+Fuente oficial consultada: https://ai.google.dev/gemini-api/docs/interactions (modelos soportados y estado GA de Interactions API).
+
 ## Deploy en Vercel
 
 Comando ejecutado por el usuario: `npx vercel` en el directorio del proyecto.
